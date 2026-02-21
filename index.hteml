@@ -1,0 +1,349 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Hub - 유용한 AI 사이트 모음</title>
+    <script src="https://cdn.tailwindcss.com"></script>
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <script>
+        // 다크모드 설정을 위한 Tailwind 설정
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: {
+                        pretendard: ['Pretendard', 'sans-serif'],
+                    },
+                },
+            },
+        }
+    </script>
+    <style>
+        @import url('https://fonts.googleapis.com/css2?family=Pretendard:wght@400;600;700&display=swap');
+        
+        body {
+            font-family: 'Pretendard', sans-serif;
+            scroll-behavior: smooth;
+        }
+        
+        .glass-morphism {
+            background: rgba(255, 255, 255, 0.8);
+            backdrop-filter: blur(10px);
+            border-bottom: 1px solid rgba(226, 232, 240, 0.8);
+        }
+
+        .dark .glass-morphism {
+            background: rgba(15, 23, 42, 0.8);
+            border-bottom: 1px solid rgba(51, 65, 85, 0.8);
+        }
+
+        .tool-card {
+            transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+        }
+
+        .tool-card:hover {
+            transform: translateY(-8px);
+            box-shadow: 0 20px 25px -5px rgba(0, 0, 0, 0.1), 0 10px 10px -5px rgba(0, 0, 0, 0.04);
+        }
+
+        .filter-btn.active {
+            background-color: #4F46E5;
+            color: white;
+            border-color: #4F46E5;
+        }
+    </style>
+</head>
+<body class="bg-slate-50 text-slate-900 dark:bg-slate-950 dark:text-slate-100 transition-colors duration-300">
+
+    <!-- Navigation -->
+    <nav class="sticky top-0 z-50 glass-morphism">
+        <div class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
+            <div class="flex justify-between h-16 items-center">
+                <div class="flex items-center gap-2">
+                    <div class="bg-indigo-600 p-2 rounded-lg">
+                        <i class="fas fa-robot text-white text-xl"></i>
+                    </div>
+                    <span class="text-xl font-bold bg-clip-text text-transparent bg-gradient-to-r from-indigo-600 to-violet-600">
+                        AI Hub
+                    </span>
+                </div>
+                
+                <div class="hidden md:flex space-x-8 font-medium">
+                    <a href="#" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">홈</a>
+                    <a href="#directory" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">디렉토리</a>
+                    <a href="#" class="hover:text-indigo-600 dark:hover:text-indigo-400 transition">뉴스레터</a>
+                </div>
+
+                <div class="flex items-center gap-4">
+                    <!-- Theme Toggle Button -->
+                    <button id="themeToggle" class="p-2.5 rounded-xl bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:ring-2 hover:ring-indigo-400 transition-all">
+                        <i class="fas fa-moon dark:hidden"></i>
+                        <i class="fas fa-sun hidden dark:block text-yellow-400"></i>
+                    </button>
+                    <button class="bg-indigo-600 text-white px-5 py-2 rounded-full font-semibold hover:bg-indigo-700 transition shadow-md hidden sm:block">
+                        추천하기
+                    </button>
+                </div>
+            </div>
+        </div>
+    </nav>
+
+    <!-- Hero Section -->
+    <header class="py-16 px-4 bg-gradient-to-b from-white to-slate-50 dark:from-slate-900 dark:to-slate-950 transition-colors">
+        <div class="max-w-4xl mx-auto text-center">
+            <h1 class="text-4xl md:text-6xl font-extrabold mb-6 tracking-tight">
+                당신의 생산성을 높여줄<br>
+                <span class="text-indigo-600 dark:text-indigo-400">최고의 AI 도구</span>를 만나보세요
+            </h1>
+            <p class="text-lg text-slate-600 dark:text-slate-400 mb-10 leading-relaxed">
+                매일 업데이트되는 최신 AI 트렌드와 생산성을 극대화해줄 필수 웹사이트들을 카테고리별로 정리했습니다. 
+                복잡한 검색 없이 여기서 한 번에 찾으세요.
+            </p>
+            
+            <!-- Search Bar -->
+            <div class="relative max-w-2xl mx-auto group">
+                <i class="fas fa-search absolute left-5 top-1/2 -translate-y-1/2 text-slate-400 group-focus-within:text-indigo-500 transition-colors"></i>
+                <input type="text" id="searchInput" placeholder="어떤 도구를 찾으시나요? (예: 챗봇, 이미지 생성...)" 
+                    class="w-full pl-14 pr-6 py-4 rounded-2xl border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 focus:outline-none focus:ring-4 focus:ring-indigo-100 dark:focus:ring-indigo-900/30 focus:border-indigo-400 transition-all shadow-sm text-lg">
+            </div>
+        </div>
+    </header>
+
+    <!-- Main Content -->
+    <main id="directory" class="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8 py-12">
+        
+        <!-- Filter Categories -->
+        <div class="flex flex-wrap gap-3 mb-12 justify-center" id="filterContainer">
+            <button class="filter-btn active px-6 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-medium hover:border-indigo-300 transition-all" data-category="all">전체</button>
+            <button class="filter-btn px-6 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-medium hover:border-indigo-300 transition-all" data-category="llm">언어 모델/챗봇</button>
+            <button class="filter-btn px-6 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-medium hover:border-indigo-300 transition-all" data-category="image">이미지 생성</button>
+            <button class="filter-btn px-6 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-medium hover:border-indigo-300 transition-all" data-category="video">비디오/오디오</button>
+            <button class="filter-btn px-6 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-medium hover:border-indigo-300 transition-all" data-category="coding">코딩/IT</button>
+            <button class="filter-btn px-6 py-2 rounded-full border border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 font-medium hover:border-indigo-300 transition-all" data-category="search">검색/연구</button>
+        </div>
+
+        <!-- Tools Grid -->
+        <div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-6" id="toolsGrid">
+            <!-- Cards will be rendered by JS -->
+        </div>
+
+        <!-- No Results Message -->
+        <div id="noResults" class="hidden text-center py-20">
+            <i class="fas fa-search text-5xl text-slate-200 dark:text-slate-800 mb-4"></i>
+            <p class="text-xl text-slate-500">검색 결과가 없습니다.</p>
+        </div>
+    </main>
+
+    <!-- Footer -->
+    <footer class="bg-slate-900 dark:bg-black text-slate-400 py-12 mt-20 transition-colors">
+        <div class="max-w-7xl mx-auto px-4 text-center">
+            <div class="flex justify-center items-center gap-2 mb-6">
+                <div class="bg-indigo-600 p-1 rounded">
+                    <i class="fas fa-robot text-white text-sm"></i>
+                </div>
+                <span class="text-lg font-bold text-white">AI Hub</span>
+            </div>
+            <p class="mb-4 text-sm">© 2024 AI Hub Directory. All rights reserved.</p>
+            <div class="flex justify-center space-x-6 text-xl">
+                <a href="#" class="hover:text-white transition"><i class="fab fa-github"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fab fa-twitter"></i></a>
+                <a href="#" class="hover:text-white transition"><i class="fas fa-envelope"></i></a>
+            </div>
+        </div>
+    </footer>
+
+    <script>
+        const tools = [
+            {
+                name: "ChatGPT",
+                category: "llm",
+                description: "OpenAI에서 개발한 가장 대중적인 대화형 AI 챗봇입니다.",
+                url: "https://chatgpt.com",
+                icon: "fa-comments",
+                color: "bg-emerald-100 text-emerald-600 dark:bg-emerald-900/30 dark:text-emerald-400"
+            },
+            {
+                name: "Claude",
+                category: "llm",
+                description: "Anthropic의 AI로, 긴 문서 요약과 코딩, 논리적 추론에 매우 강력합니다.",
+                url: "https://claude.ai",
+                icon: "fa-brain",
+                color: "bg-orange-100 text-orange-600 dark:bg-orange-900/30 dark:text-orange-400"
+            },
+            {
+                name: "Gemini",
+                category: "llm",
+                description: "Google의 최신 멀티모달 AI로 구글 워크스페이스와 연동이 뛰어납니다.",
+                url: "https://gemini.google.com",
+                icon: "fa-star",
+                color: "bg-blue-100 text-blue-600 dark:bg-blue-900/30 dark:text-blue-400"
+            },
+            {
+                name: "Midjourney",
+                category: "image",
+                description: "예술적이고 높은 퀄리티의 이미지를 생성하는 선두주자 AI입니다.",
+                url: "https://www.midjourney.com",
+                icon: "fa-palette",
+                color: "bg-purple-100 text-purple-600 dark:bg-purple-900/30 dark:text-purple-400"
+            },
+            {
+                name: "Stable Diffusion",
+                category: "image",
+                description: "오픈 소스 이미지 생성 AI로 사용자 정의와 제어력이 매우 높습니다.",
+                url: "https://stability.ai",
+                icon: "fa-wand-magic-sparkles",
+                color: "bg-pink-100 text-pink-600 dark:bg-pink-900/30 dark:text-pink-400"
+            },
+            {
+                name: "Runway Gen-3",
+                category: "video",
+                description: "텍스트나 이미지를 통해 영화 같은 고퀄리티 영상을 생성합니다.",
+                url: "https://runwayml.com",
+                icon: "fa-video",
+                color: "bg-red-100 text-red-600 dark:bg-red-900/30 dark:text-red-400"
+            },
+            {
+                name: "GitHub Copilot",
+                category: "coding",
+                description: "개발자의 실시간 코드 작성을 도와주는 AI 프로그래밍 파트너입니다.",
+                url: "https://github.com/features/copilot",
+                icon: "fa-code",
+                color: "bg-slate-800 text-white dark:bg-slate-700 dark:text-slate-100"
+            },
+            {
+                name: "Perplexity",
+                category: "search",
+                description: "출처를 명확히 밝히며 답변해주는 차세대 AI 검색 엔진입니다.",
+                url: "https://www.perplexity.ai",
+                icon: "fa-search-plus",
+                color: "bg-cyan-100 text-cyan-600 dark:bg-cyan-900/30 dark:text-cyan-400"
+            },
+            {
+                name: "Cursor",
+                category: "coding",
+                description: "AI가 내장된 차세대 코드 에디터로 생산성을 극대화합니다.",
+                url: "https://cursor.sh",
+                icon: "fa-terminal",
+                color: "bg-indigo-100 text-indigo-600 dark:bg-indigo-900/30 dark:text-indigo-400"
+            },
+            {
+                name: "Suno AI",
+                category: "video",
+                description: "가사와 스타일만 입력하면 완성도 높은 노래를 만들어줍니다.",
+                url: "https://suno.com",
+                icon: "fa-music",
+                color: "bg-yellow-100 text-yellow-600 dark:bg-yellow-900/30 dark:text-yellow-400"
+            },
+            {
+                name: "Canva AI",
+                category: "image",
+                description: "디자인 툴 Canva에 내장된 AI 이미지 및 디자인 보조 도구입니다.",
+                url: "https://www.canva.com",
+                icon: "fa-clapperboard",
+                color: "bg-blue-200 text-blue-700 dark:bg-blue-800/30 dark:text-blue-400"
+            },
+            {
+                name: "Notion AI",
+                category: "coding",
+                description: "노트 정리와 협업 도구 Notion에서 제공하는 글쓰기 보조 AI입니다.",
+                url: "https://www.notion.so",
+                icon: "fa-file-lines",
+                color: "bg-slate-100 text-slate-700 dark:bg-slate-800 dark:text-slate-300"
+            }
+        ];
+
+        const toolsGrid = document.getElementById('toolsGrid');
+        const filterBtns = document.querySelectorAll('.filter-btn');
+        const searchInput = document.getElementById('searchInput');
+        const noResults = document.getElementById('noResults');
+        const themeToggle = document.getElementById('themeToggle');
+
+        // Theme Handling
+        function initTheme() {
+            if (localStorage.getItem('theme') === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+                document.documentElement.classList.add('dark');
+            } else {
+                document.documentElement.classList.remove('dark');
+            }
+        }
+
+        themeToggle.addEventListener('click', () => {
+            if (document.documentElement.classList.contains('dark')) {
+                document.documentElement.classList.remove('dark');
+                localStorage.setItem('theme', 'light');
+            } else {
+                document.documentElement.classList.add('dark');
+                localStorage.setItem('theme', 'dark');
+            }
+        });
+
+        initTheme();
+
+        function renderTools(filteredTools) {
+            toolsGrid.innerHTML = '';
+            
+            if (filteredTools.length === 0) {
+                noResults.classList.remove('hidden');
+                return;
+            }
+            
+            noResults.classList.add('hidden');
+            
+            filteredTools.forEach(tool => {
+                const card = document.createElement('div');
+                card.className = 'tool-card bg-white dark:bg-slate-900 rounded-2xl p-6 border border-slate-100 dark:border-slate-800 shadow-sm flex flex-col h-full transition-all';
+                card.innerHTML = `
+                    <div class="flex justify-between items-start mb-4">
+                        <div class="w-12 h-12 ${tool.color} rounded-xl flex items-center justify-center text-xl shadow-inner">
+                            <i class="fas ${tool.icon}"></i>
+                        </div>
+                        <span class="text-[10px] uppercase tracking-wider font-bold px-2 py-1 bg-slate-100 dark:bg-slate-800 text-slate-500 dark:text-slate-400 rounded-md">
+                            ${tool.category}
+                        </span>
+                    </div>
+                    <h3 class="text-xl font-bold mb-2 group-hover:text-indigo-600 dark:group-hover:text-indigo-400 transition-colors">${tool.name}</h3>
+                    <p class="text-slate-500 dark:text-slate-400 text-sm mb-6 flex-grow leading-relaxed">${tool.description}</p>
+                    <a href="${tool.url}" target="_blank" class="w-full py-3 bg-slate-50 dark:bg-slate-800 text-slate-700 dark:text-slate-200 font-semibold rounded-xl text-center hover:bg-indigo-600 hover:text-white dark:hover:bg-indigo-500 transition-all flex items-center justify-center gap-2 group">
+                        사이트 방문
+                        <i class="fas fa-external-link-alt text-xs opacity-50 group-hover:opacity-100 transition-opacity"></i>
+                    </a>
+                `;
+                toolsGrid.appendChild(card);
+            });
+        }
+
+        // Initial Render
+        renderTools(tools);
+
+        // Filter Logic
+        filterBtns.forEach(btn => {
+            btn.addEventListener('click', () => {
+                filterBtns.forEach(b => b.classList.remove('active'));
+                btn.classList.add('active');
+                
+                const category = btn.getAttribute('data-category');
+                const filtered = category === 'all' 
+                    ? tools 
+                    : tools.filter(tool => tool.category === category);
+                
+                renderTools(filtered);
+            });
+        });
+
+        // Search Logic
+        searchInput.addEventListener('input', (e) => {
+            const term = e.target.value.toLowerCase();
+            const filtered = tools.filter(tool => 
+                tool.name.toLowerCase().includes(term) || 
+                tool.description.toLowerCase().includes(term)
+            );
+            
+            filterBtns.forEach(b => b.classList.remove('active'));
+            filterBtns[0].classList.add('active');
+            
+            renderTools(filtered);
+        });
+    </script>
+</body>
+</html>
